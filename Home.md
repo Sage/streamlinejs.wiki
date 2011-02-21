@@ -2,5 +2,5 @@ Welcome to the streamlinejs wiki!
 
 This wiki covers the following topics:
 
-* [[streamline/flows module]]
+* [[Flows module]]
 * [[Exception Handling]]
