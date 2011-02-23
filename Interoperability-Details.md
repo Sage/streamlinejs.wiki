@@ -1,6 +1,7 @@
 As mentioned in the README, streamline interoperates seamlessly with standard node.js code: you can call node.js APIs from streamline code, and you can call functions written with streamline from normal node.js code. 
 
 There is just one area that deserves a bit of attention: exception handling. Streamline gives you two options:
+
 * a _safe_ option for those who don't want to worry about the details and are ready to pay a slight performance hit.
 * a _fast_ option for those who care about details and want optimal code.
 
@@ -10,6 +11,7 @@ The safe option is enabled by adding a line like the following in your streamlin
     // pragma streamline.extraTryCatch
 
 With this option, streamline will add try/catch logic in the generated code to guarantee the following:
+
 * The generated function never throws an exception to its caller. It transforms all exceptions into `callback(err)` calls.
 * If an exception occurs during a callback, it will be properly caught and propagated.
 
