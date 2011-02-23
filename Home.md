@@ -3,4 +3,4 @@ Welcome to the streamlinejs wiki!
 This wiki covers the following topics:
 
 * [[Flows module]]
-* [[Exception Handling]]
+* [[Interoperability Details]]
