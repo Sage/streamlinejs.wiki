@@ -21,6 +21,7 @@ The fast option is the default one. With this option, streamline does not add tr
     f1 begin     --> f2 begin    --> f3 begin    --> f4 begin
     f1 callback  <-- f2 callback <-- f3 callback <-- f4 callback
 And we have to deal with two types of exceptions:
+
 * exceptions that are thrown _explictly_ by a `throw` statement.
 * exceptions that are thrown _implicitly_ by a bug (dereferencing null for example).
 
