@@ -26,13 +26,15 @@ Labeled `break` and `continue` statements are not supported yet. For example:
       break;
     }
 
+Note: these limitations can be overcome. It just requires more work and testing. I'll probably add support for labeled statements at some point but I don't intend to fix the `switch/case` limitation at this point as it encourages questionable programming style.
+
 ## Evaluation order
 
 Streamline guarantees correct sequencing of statements but does not guarantee that all the subexpressions of a given statement will be evaluated as you would expect them to be. For example:
 
     f(g(1), h(_, 2));
 
-Streamline will generate code that evaluates the second argument (`h(_, 2)`) before the first one (`g(1)`). As a general rule, streamline will evaluate asynchronous subexpressions before the synchronous subexpressions. So you should not write code that relies on the order in which subexpressions will be evaluated (this is dangerous practice anyway).
+Streamline will generate code that evaluates the second argument (`h(_, 2)`) before the first one (`g(1)`). As a general rule, streamline will evaluate asynchronous subexpressions before the synchronous ones. So you should not write code that relies on the order in which subexpressions will be evaluated (this is dangerous practice anyway).
 
 On the other hand, streamline will preserve sequencing and lazy evaluation of logical and ternary operators. For example:
 
@@ -41,4 +43,4 @@ On the other hand, streamline will preserve sequencing and lazy evaluation of lo
 
 In these statements, `g(1)` will be evaluated first and `h(_, 2)` will _not_ be evaluated if `g(1)` is false.
 
-Note: the transformation engine could be modified to preserve evaluation order in all cases but then the generated code would grow significantly and would be harder to read and debug. I find it preferable to require the programmer to follow sane programming practices.
+Note: the transformation engine could be modified to preserve evaluation order in all cases but then the generated code would grow significantly and would be harder to read and debug. I find it preferable to require the programmer to stick to sane programming practices.
