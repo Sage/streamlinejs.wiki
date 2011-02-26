@@ -4,3 +4,4 @@ This wiki covers the following topics:
 
 * [[Flows module]]
 * [[Interoperability Details]]
+* [[Limitations]]
