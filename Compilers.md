@@ -1,13 +1,18 @@
 ## Javascript
 
-There is no real compiler packaged for Javascript yet. But you can use the following procedure to compile a script
+The `node-streamline` script can be used to compile one or more scripts. The command line options are similar to CoffeeScript:
 
-    % edit foo_.js 
-    Edit your streamline source and save it.
-    Then create an empty output file
-    % echo > foo.js
-    Load the module with node-streamline. This will regenerate foo.js
-    % node-streamline foo
+    -c, --compile      compile *_.js files and save as *.js files
+    -o, --output       set the directory for compiled files
+
+For example
+
+    node-streamline -c .           # recompiles all *_.js scripts in current tree
+    node-streamline -o out -c lib  # compiles all *_.js scripts in 'lib' and put the compiled files under 'out'
+
+Note: the `-o` option must come first
+
+The scripts loaded with `require` are also automatically recompiled if you run you main script with `node-streamline` or if you call `require('streamline')` at the beginning of your main script. So you do not have to recompile manually before running your program. But the compiler is handy if you want to produce files for other environments than node (browser for example).
 
 ## CoffeeScript
 
