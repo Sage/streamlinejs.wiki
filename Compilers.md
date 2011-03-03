@@ -1,9 +1,12 @@
 ## Javascript
 
-The `node-streamline` script can be used to compile one or more scripts. The command line options are similar to CoffeeScript:
+The `node-streamline` script can be used to compile one or more scripts. The command line options are similar to CoffeeScript (with additional options to control how output lines are formatted):
 
-    -c, --compile      compile *_.js files and save as *.js files
-    -o, --output       set the directory for compiled files
+    -c, --compile          compile *_.js files and save as *.js files
+    -o, --output           set the directory for compiled files
+    -li, --lines-ignore    ignore line numbers
+    -lm, --lines-mark      mark with line numbers
+    -lp, --lines-preserve  preserve line numbers
 
 For example
 
