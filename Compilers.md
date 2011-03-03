@@ -4,9 +4,9 @@ The `node-streamline` script can be used to compile one or more scripts. The com
 
     -c, --compile          compile *_.js files and save as *.js files
     -o, --output           set the directory for compiled files
-    -li, --lines-ignore    ignore line numbers
-    -lm, --lines-mark      mark with line numbers
-    -lp, --lines-preserve  preserve line numbers
+    -li, --lines-ignore    don't do anything special with line numbers
+    -lm, --lines-mark      insert a comment with original line number at the beginning of lines.
+    -lp, --lines-preserve  rearrange output so that lines number match (to get correct line numbers in stack traces).
 
 For example
 
