@@ -10,10 +10,10 @@ The following functions are async equivalents of the ES5 Array methods (`forEach
 * `every(_, array, fn, [thisObj])` returns true if `fn` is true on every element (if `array` is empty too).
 * `some(_, array, fn, [thisObj])` returns true if `fn` is true for at least one element.
 * `reduce(_, array, fn, val, [thisObj])` reduces by applying fn to each element.
-* `reduceRight(_, array, fn, val, [thisObj])` reduces from end to start by applying fn to each element.
+* `reduceRight(_, array, fn, val, [thisObj])` reduces from end to start by applying `fn` to each element.
 
 In `each` and `map`, the `fn` callback is called as `fn(_, elt, i)`.  
-In `filter`, `every` and `some`, the `fn` callback is called as `fn(_, elt)`.
+In `filter`, `every` and `some`, the `fn` callback is called as `fn(_, elt)`.  
 In `reduce` and `reduceRight`, the `fn` callback is called as `fn(_, val, elt, i, array)`.
 
 Object utility
