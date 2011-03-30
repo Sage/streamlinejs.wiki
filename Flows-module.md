@@ -14,7 +14,7 @@ The following functions are async equivalents of the ES5 Array methods (`forEach
 
 In `each` and `map`, `fn` is called as `fn(_, elt, i)`.  
 In `filter`, `every` and `some`, `fn` is called as `fn(_, elt)`.  
-In `reduce` and `reduceRight`, `fn` is called as `fn(_, val, elt, i, array)`.
+In `reduce` and `reduceRight`, `fn` is called as `val = fn(_, val, elt, i, array)`.
 
 Object utility
 --------------
