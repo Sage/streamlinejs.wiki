@@ -4,14 +4,17 @@ Array utilities
 ---------------
 The following functions are async equivalents of the ES5 Array methods (`forEach`, `map`, `filter`, ...)
 
-* `each(_, array, fn)` applies `fn` sequentially to the elements of `array`.
-* `map(_, array, fn)` transforms `array` by applying `fn` to each element in turn.
-* `filter(_, array, fn)` generates a new array that only contains the elements that satisfy the `fn` predicate.
-* `every(_, array, fn)` returns true if `fn` is true on every element (if `array` is empty too).
-* `some(_, array, fn)` returns true if `fn` is true for at least one element.
+* `each(_, array, fn, [thisObj])` applies `fn` sequentially to the elements of `array`.
+* `map(_, array, fn, [thisObj])` transforms `array` by applying `fn` to each element in turn.
+* `filter(_, array, fn, [thisObj])` generates a new array that only contains the elements that satisfy the `fn` predicate.
+* `every(_, array, fn, [thisObj])` returns true if `fn` is true on every element (if `array` is empty too).
+* `some(_, array, fn, [thisObj])` returns true if `fn` is true for at least one element.
+* `reduce(_, array, fn, val, [thisObj])` reduces by applying fn to each element.
+* `reduceRight(_, array, fn, val, [thisObj])` reduces from end to start by applying fn to each element.
 
 In `each` and `map`, the `fn` callback is called as `fn(_, elt, i)`.  
 In `filter`, `every` and `some`, the `fn` callback is called as `fn(_, elt)`.
+In `reduce` and `reduceRight`, the `fn` callback is called as `fn(_, val, elt, i, array)`.
 
 Object utility
 --------------
