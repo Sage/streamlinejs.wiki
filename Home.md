@@ -2,6 +2,7 @@ Welcome to the streamlinejs wiki!
 
 This wiki covers the following topics:
 
+* [[Futures]]
 * [[Flows module]]
 * [[Compilers]]
 * [[Interoperability Details]]
