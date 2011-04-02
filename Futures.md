@@ -37,6 +37,6 @@ or as:
     // get a future
     var countsF = lineCounts(paths);
     // do other things while lineCounts is running
-    doSomethingElse();
+    doSomethingElse(_);
     // get the future's value
     var counts = countsF(_);
