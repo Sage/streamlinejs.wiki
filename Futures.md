@@ -18,12 +18,12 @@ You can use futures to parallelize operations on an array. For example, the foll
 
     function lineCounts(paths, _) {
       // start all the operations in parallel
-      var promises = paths.map(function(path) {
+      var futures = paths.map(function(path) {
         return countLines(path1);
       });
       // collect the results into an array
-      return flows.map(_, promises, function(_, promise) {
-        return promise(_);
+      return flows.map(_, futures, function(_, future) {
+        return future(_);
       });
     }
 
