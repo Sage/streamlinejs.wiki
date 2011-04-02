@@ -40,3 +40,14 @@ or as:
     doSomethingElse(_);
     // get the future's value
     var counts = countsF(_);
+
+You can implement this behavior in regular Javascript code (non-streamlined) by adding the following lines of code:
+
+    var future = require("streamline/lib/future").future;
+
+    function myAsyncFunc(arg1, arg2, callback) {
+      if (!callback) return future(myAsyncFunc, arguments, 2);
+      // myAsyncFunc body goes here
+    }
+
+The last parameter of the `future` function is the index of the `callback` parameter.
