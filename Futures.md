@@ -14,7 +14,7 @@ If you omit the callback (or pass a `null` callback) when calling a streamline f
 
 Streamline does not really provide any special API to manipulate 'futures' (and it does not provide any 'promise' abstraction either). The 'future' which is returned is a simple function with a simple parameter, which is a node-style callback (`function(err, result) { ... }`).
 
-You can use futures to parallelize operations on an array. For example, the following function will compute the number of lines for an array of path names:
+You can use futures to parallelize operations on an array. For example, the following function will compute the number of lines for an array of file names:
 
     function lineCounts(paths, _) {
       // start all the operations in parallel
@@ -41,7 +41,7 @@ or as:
     // get the future's value
     var counts = countsF(_);
 
-You can implement this behavior in regular Javascript code (non-streamlined) by adding the following lines of code:
+You can implement this behavior in regular Javascript APIs (non-streamlined) by adding one line of code at the beginning of every asynchronous function:
 
     var future = require("streamline/lib/future").future;
 
