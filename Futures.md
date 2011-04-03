@@ -46,7 +46,7 @@ You can implement this behavior in regular Javascript code (non-streamlined) by 
     var future = require("streamline/lib/future").future;
 
     function myAsyncFunc(arg1, arg2, callback) {
-      if (!callback) return future(myAsyncFunc, arguments, 2);
+      if (!callback) return future.call(this, myAsyncFunc, arguments, 2);
       // myAsyncFunc body goes here
     }
 
