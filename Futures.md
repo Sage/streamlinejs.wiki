@@ -50,4 +50,4 @@ You can implement this behavior in regular Javascript APIs (non-streamlined) by 
       // myAsyncFunc body goes here
     }
 
-The last parameter of the `future` function is the index of the `callback` parameter.
+The last parameter of the `future` function is the index of the `callback` parameter. If you omit it, `future` will assume that the callback is the last parameter (so it could be omitted in the example above).
