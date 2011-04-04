@@ -53,3 +53,5 @@ You can also implement this behavior in regular Javascript APIs (non-streamlined
     }
 
 The last parameter of the `future` function is the index of the `callback` parameter. If you omit it, `future` will assume that the callback is the last parameter (so it could be omitted in the example above).
+
+If you are interested by the more academic aspects of this design, you can read this: [[http://bjouhier.wordpress.com/2011/04/04/currying-the-callback-or-the-essence-of-futures/]]
