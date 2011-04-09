@@ -56,13 +56,11 @@ Note: `spray` is synchronous as it only sets things up. So don't call it with an
 The `funnel` function is typically used with the following pattern:
 
     // somewhere
-    var myFunnel = flows.funnel(10); // create a funnel that only allows 10 concurrent streamlines.
+    var myFunnel = flows.funnel(10); // create a funnel that only allows 10 concurrent executions.
   
     // elsewhere
-    myFunnel.channel(_, function(_) { /* code with at most 10 concurrent executions */ });
+    myFunnel(_, function(_) { /* code with at most 10 concurrent executions */ });
   
-Note: Here also, the `funnel` function only sets things up and is synchronous. 
-  The `channel` function deals with the async part.
   
 The `diskUsage2.js` example demonstrates how these calls can be combined to control
 concurrent execution. 
