@@ -13,7 +13,7 @@ Install Cloud9 locally:
 
 Inside Cloud9 IDE, create 3 Javascript files in the `myproject` folder:
 
-* `server.js`:
+`server.js`:
 
     var http = require('http');
     require('streamline');
@@ -29,7 +29,7 @@ Inside Cloud9 IDE, create 3 Javascript files in the `myproject` folder:
     }).listen(8124, "127.0.0.1");
     console.log('Server running at http://127.0.0.1:8124/');
 
-* `foo_.js`:
+`foo_.js`:
 
     var fs = require('fs');
 
@@ -39,7 +39,7 @@ Inside Cloud9 IDE, create 3 Javascript files in the `myproject` folder:
       response.end(files);
   }
 
-* `foo.js`: 
+`foo.js`: 
 
     empty
 
