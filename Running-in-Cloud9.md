@@ -13,8 +13,7 @@ Install Cloud9 locally:
 
 Inside Cloud9 IDE, create 3 Javascript files in the `myproject` folder:
 
-`server.js`:
-
+    // server.js:
     var http = require('http');
     require('streamline');
     var foo = require('./foo');
@@ -29,18 +28,16 @@ Inside Cloud9 IDE, create 3 Javascript files in the `myproject` folder:
     }).listen(8124, "127.0.0.1");
     console.log('Server running at http://127.0.0.1:8124/');
 
-`foo_.js`:
-
+   // foo_.js
     var fs = require('fs');
-
+    
     exports.dispatch = function(request, response, _) {
       var files = fs.readdir('/', _).join('\n');
       response.writeHead(200, { "Content-Type": "text/plain" });
       response.end(files);
-  }
+    }
 
-`foo.js`: 
-
+    // foo.js 
     empty
 
 Then, click on the run button and choose `server.js` as main script to run.
@@ -50,4 +47,3 @@ Point your browser to `http://127.0.0.1:8124/`
 You should see a listing of your root directory
 
 Note: you cannot use streamline code directly in the `server.js` file because this file is loaded by `node` rather than `node-streamline`. So, you have to put the streamline code in a separate module that you _require_ from the main script.
-
