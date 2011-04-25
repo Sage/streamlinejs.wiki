@@ -41,12 +41,12 @@ This is a wrapper around node's `http.ClientResponse`:
 This is a wrapper around node's `http.ServerRequest`:
 
 * `request = streams.httpServerRequest(req, [options])` returns a wrapper around `req`, an `http.ServerRequest` object. The `options` parameter can be used to pass `lowMark` and `highMark` values.
-* `method = request.method` (same as http.ServerRequest)
-* `url = request.url` (same as http.ServerRequest)
-* `headers = request.headers` (same as http.ServerRequest)
-* `trailers = request.trailers` (same as http.ServerRequest)
-* `httpVersion = request.httpVersion` (same as http.ServerRequest)
-* `connection = request.connection` (same as http.ServerRequest)
-* `socket = request.socket` (same as http.ServerRequest)
+* `method = request.method` (same as `http.ServerRequest`)
+* `url = request.url` (same as `http.ServerRequest`)
+* `headers = request.headers` (same as `http.ServerRequest`)
+* `trailers = request.trailers` (same as `http.ServerRequest`)
+* `httpVersion = request.httpVersion` (same as `http.ServerRequest`)
+* `connection = request.connection` (same as `http.ServerRequest`)
+* `socket = request.socket` (same as `http.ServerRequest`)
 * `data = response.read(_, [len])` (see core stream above).
 * `data = response.readAll(_)` (see core stream above).
