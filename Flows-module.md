@@ -1,7 +1,7 @@
 The `streamline/lib/flows` module contains some handy utilities for streamline code
 
-Array utilities
----------------
+## Array utilities
+
 The following functions are async equivalents of the ES5 Array methods (`forEach`, `map`, `filter`, ...)
 
 * `each(_, array, fn, [thisObj])` applies `fn` sequentially to the elements of `array`.
@@ -16,19 +16,58 @@ In `each` and `map`, `fn` is called as `fn(_, elt, i)`.
 In `filter`, `every` and `some`, `fn` is called as `fn(_, elt)`.  
 In `reduce` and `reduceRight`, `fn` is called as `val = fn(_, val, elt, i, array)`.
 
-Object utility
---------------
+## Object utility
+
 The following function can be used to iterate through object properties:
 
 * `eachKey(_, obj, fn)` calls `fn(_, key, obj[key])` for every `key` in `obj`.
 
-Parallel execution
-------------------
-The following functions can be used to parallelize execution:
+## Controlling parallel execution
 
-* `spray(fns, [max=-1])` sets up parallel execution of an array of functions. 
+The primary mechanism to enable and control parallel execution is [[Futures]]
+
+It is often important to limit the level of parallelism to avoid exhaustion of system resources. The following function can be used for this:
+
 * `funnel(max)` limits the number of concurrent executions of a given code block.
   
+The `funnel` function is typically used with the following pattern:
+
+    // somewhere
+    var myFunnel = flows.funnel(10); // create a funnel that only allows 10 concurrent executions.
+  
+    // elsewhere
+    myFunnel(_, function(_) { /* code with at most 10 concurrent executions */ });
+  
+  
+The `diskUsage2.js` example demonstrates how this call can be combined with futures to control
+concurrent execution. 
+
+The `funnel` function can also be used to implement critical sections. Just set funnel's `max` parameter to 1. 
+This is not a true monitor though as it does not (yet?) support reentrant calls.
+ 
+Context propagation
+-------------------
+
+Streamline also allows you to propagate a global context along a chain of calls and callbacks.
+This context can be used like TLS (Thread Local Storage) in a threaded environment.
+It allows you to have several active chains that each have their own global context. 
+
+This kind of context is very handy to store information that all calls should be able to access
+but that you don't want to pass explicitly via function parameters. The most obvious example is 
+the `locale` that each request may set differently and that your low level libraries should 
+be able to retrieve to format messages.
+
+The `streamline.flows` module exposes two functions to manipulate the context:
+
+* `setContext(ctx)` sets the context (and returns the old context).
+* `getContext()` returns the current context.
+
+## Deprecated API
+
+The `spray` function is being deprecated in favor of futures. Do not use it as it will go away.
+
+* `spray(fns, [max=-1])` sets up parallel execution of an array of functions. 
+
 `spray` is typically used as follows:
 
     var results = flows.spray([
@@ -53,38 +92,3 @@ Another typical pattern is:
 Note: `spray` is synchronous as it only sets things up. So don't call it with an underscore. 
   The `collect` functions are the asynchronous ones that start and control parallel execution.
   
-The `funnel` function is typically used with the following pattern:
-
-    // somewhere
-    var myFunnel = flows.funnel(10); // create a funnel that only allows 10 concurrent executions.
-  
-    // elsewhere
-    myFunnel(_, function(_) { /* code with at most 10 concurrent executions */ });
-  
-  
-The `diskUsage2.js` example demonstrates how these calls can be combined to control
-concurrent execution. 
-
-One idea behind these APIs is that you can take an existing algorithm and parallelize it 
-by _spraying_ execution in a few places and _funnelling_ it in other places to limit the explosion of
-parallel calls.
-
-The `funnel` function can also be used to implement critical sections. Just set funnel's `max` parameter to 1. 
-This is not a true monitor though as it does not (yet?) support reentrant calls.
- 
-Context propagation
--------------------
-
-Streamline also allows you to propagate a global context along a chain of calls and callbacks.
-This context can be used like TLS (Thread Local Storage) in a threaded environment.
-It allows you to have several active chains that each have their own global context. 
-
-This kind of context is very handy to store information that all calls should be able to access
-but that you don't want to pass explicitly via function parameters. The most obvious example is 
-the `locale` that each request may set differently and that your low level libraries should 
-be able to retrieve to format messages.
-
-The `streamline.flows` module exposes two functions to manipulate the context:
-
-* `setContext(ctx)` sets the context (and returns the old context).
-* `getContext()` returns the current context.
