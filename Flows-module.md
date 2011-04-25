@@ -1,4 +1,4 @@
-The `streamline/flows` module contains some handy utilities for streamline code
+The `streamline/lib/flows` module contains some handy utilities for streamline code
 
 Array utilities
 ---------------
