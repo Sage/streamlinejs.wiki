@@ -12,7 +12,7 @@ Note: this API is still very incomplete but will be completed soon.
 
 All the input stream wrappers derive from the core wrapper. The core wrapper is not exposed directly but it provides the following properties and methods:
 
-* `data = `stream.read(_, [len])` reads asynchronously from the stream and returns a `string` or a `Buffer` depending on the encoding. If a `len` argument is passed, the `read` call returns when `len` characters or bytes (depending on encoding) have been read, or when the underlying stream has emitted its `end` event. Without `len`, the read calls returns the data chunks as they have been emitted by the underlying stream. Once the end of stream has been reached, the `read` call returns `null`.
+* `data = stream.read(_, [len])` reads asynchronously from the stream and returns a `string` or a `Buffer` depending on the encoding. If a `len` argument is passed, the `read` call returns when `len` characters or bytes (depending on encoding) have been read, or when the underlying stream has emitted its `end` event. Without `len`, the read calls returns the data chunks as they have been emitted by the underlying stream. Once the end of stream has been reached, the `read` call returns `null`.
 * `data = stream.readAll(_)` reads till the end of stream. Equivalent to `stream.read(_, -1)`.
 
 Note: the `len` parameter is not implemented yet. Coming soon...
