@@ -4,7 +4,7 @@ These wrappers implement a _pull style_ API. Instead of having the stream _push_
 
 For a bit more background on this design, you can read this: [[http://bjouhier.wordpress.com/2011/04/25/asynchronous-episode-3-adventures-in-event-land/]]
 
-# Core stream wrapper
+## Core stream wrapper
 
 All the input stream wrappers derive from the core wrapper. The core wrapper is not exposed directly but it provides the following properties and methods:
 
@@ -13,10 +13,10 @@ All the input stream wrappers derive from the core wrapper. The core wrapper is 
 
 Note: the `len` parameter is not implemented yet. Coming soon...
 
-# HTTP Client Request
+## HTTP Client Request
 
 TBD
 
-# HTTP Server Request
+## HTTP Server Request
 
 TBD
