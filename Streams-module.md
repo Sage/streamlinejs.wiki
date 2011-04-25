@@ -4,19 +4,49 @@ These wrappers implement a _pull style_ API. Instead of having the stream _push_
 
 For a bit more background on this design, you can read this: [[http://bjouhier.wordpress.com/2011/04/25/asynchronous-episode-3-adventures-in-event-land/]]
 
+For a simple example, see [[https://github.com/Sage/streamlinejs/blob/master/examples/googleClient_.js]]
+
+Note: this API is still very incomplete but will be completed soon.
+
 ## Core stream wrapper
 
 All the input stream wrappers derive from the core wrapper. The core wrapper is not exposed directly but it provides the following properties and methods:
 
-* `stream.read(_, [len])` reads asynchronously from the stream and returns a `string` or a `Buffer` depending on the encoding. If a `len` argument is passed, the `read` call returns when `len` characters or bytes (depending on encoding) have been read, or when the underlying stream has emitted its `end` event. Without `len`, the read calls returns the data chunks as they have been emitted by the underlying stream. Once the end of stream has been reached, the `read` call returns `null`.
-* `stream.readAll(_)` reads till the end of stream. Equivalent to `stream.read(_, -1)`.
+* `data = `stream.read(_, [len])` reads asynchronously from the stream and returns a `string` or a `Buffer` depending on the encoding. If a `len` argument is passed, the `read` call returns when `len` characters or bytes (depending on encoding) have been read, or when the underlying stream has emitted its `end` event. Without `len`, the read calls returns the data chunks as they have been emitted by the underlying stream. Once the end of stream has been reached, the `read` call returns `null`.
+* `data = stream.readAll(_)` reads till the end of stream. Equivalent to `stream.read(_, -1)`.
 
 Note: the `len` parameter is not implemented yet. Coming soon...
 
 ## HTTP Client Request
 
-TBD
+This is a wrapper around node's `http.ClientRequest`:
+
+* `request = streams.httpRequest(options)` creates the wrapper. The options are the same as in node's `http.request` call, with two extra options: `lowMark` and `highMark` which let you set the low and high water mark values for buffering (in bytes or characters depending on encoding). Note that these values are only hints as the data is received in chunks.
+* `request.write(data)` sends data to the server (POST or PUT method). Returns `this` for chaining.
+* `request.end()` signals the end of the send operation. Returns `this` for chaining.
+
+## HTTP Client Response
+
+This is a wrapper around node's `http.ClientResponse`:
+
+* `response = request.response(_)` returns the response stream.
+* `data = response.read(_, [len])` (see core stream above).
+* `data = response.readAll(_)` (see core stream above).
+* `status = response.statusCode` returns the HTTP status code.
+* `headers = response.headers` returns the HTTP response headers.
+* `response.checkStatus(statuses)` throws an error if the status is not in the `statuses` array. If only one status is expected, it may be passed directly as an integer rather than as an array. Returns `this` for chaining.
 
 ## HTTP Server Request
 
-TBD
+This is a wrapper around node's `http.ServerRequest`:
+
+* `request = streams.httpServerRequest(req, [options])` returns a wrapper around `req`, an `http.ServerRequest` object. The `options` parameter can be used to pass `lowMark` and `highMark` values.
+* `method = request.method` (same as http.ServerRequest)
+* `url = request.url` (same as http.ServerRequest)
+* `headers = request.headers` (same as http.ServerRequest)
+* `trailers = request.trailers` (same as http.ServerRequest)
+* `httpVersion = request.httpVersion` (same as http.ServerRequest)
+* `connection = request.connection` (same as http.ServerRequest)
+* `socket = request.socket` (same as http.ServerRequest)
+* `data = response.read(_, [len])` (see core stream above).
+* `data = response.readAll(_)` (see core stream above).
