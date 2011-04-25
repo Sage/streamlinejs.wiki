@@ -4,7 +4,7 @@ These wrappers implement a _pull style_ API. Instead of having the stream _push_
 
 For a bit more background on this design, you can read this: [[http://bjouhier.wordpress.com/2011/04/25/asynchronous-episode-3-adventures-in-event-land/]]
 
-For a simple example, see [[https://github.com/Sage/streamlinejs/blob/master/examples/googleClient_.js]]
+For a simple example of this API in action, see [[https://github.com/Sage/streamlinejs/blob/master/examples/googleClient_.js]]
 
 Note: this API is still very incomplete but will be completed soon.
 
