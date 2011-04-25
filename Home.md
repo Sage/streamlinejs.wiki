@@ -4,6 +4,7 @@ This wiki covers the following topics:
 
 * [[Futures]]
 * [[Flows module]]
+* [[Streams module]]
 * [[Compilers]]
 * [[Interoperability Details]]
 * [[Limitations]]
