@@ -20,14 +20,13 @@ All the input stream wrappers derive from the core wrapper. The core wrapper is 
 
 This is a wrapper around node's `http.ClientRequest`:
 
-* `request = streams.httpRequest(options)` creates the wrapper. The options are the following:
-
-  `method`: the HTTP method, `'GET'` by default.
-  `headers`:  the HTTP headers
-  `url`: the requested URL (with query string if necessary). 
-  `proxy.url`: the proxy URL
+* `request = streams.httpRequest(options)` creates the wrapper. The options are the following:  
+  `method`: the HTTP method, `'GET'` by default.  
+  `headers`:  the HTTP headers.  
+  `url`: the requested URL (with query string if necessary).   
+  `proxy.url`: the proxy URL.  
   `lowMark` and `highMark`: low and high water mark values for buffering (in bytes or characters depending 
-  on encoding). Note that these values are only hints as the data is received in chunks.
+  on encoding). Note that these values are only hints as the data is received in chunks.  
 * `request.write(data)` sends data to the server (POST or PUT method). Returns `this` for chaining.
 * `request.end()` signals the end of the send operation. Returns `this` for chaining.
 
