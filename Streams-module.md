@@ -14,14 +14,18 @@ All the input stream wrappers derive from the core wrapper. The core wrapper is 
 
 * `data = stream.read(_, [len])` reads asynchronously from the stream and returns a `string` or a `Buffer` depending on the encoding. If a `len` argument is passed, the `read` call returns when `len` characters or bytes (depending on encoding) have been read, or when the underlying stream has emitted its `end` event. Without `len`, the read calls returns the data chunks as they have been emitted by the underlying stream. Once the end of stream has been reached, the `read` call returns `null`.
 * `data = stream.readAll(_)` reads till the end of stream. Equivalent to `stream.read(_, -1)`.
-
-Note: the `len` parameter is not implemented yet. Coming soon...
+* `stream = stream.stream` returns the underlying native node stream object. The native stream can be used to attach additional observers, for example.
 
 ## HTTP Client Request
 
 This is a wrapper around node's `http.ClientRequest`:
 
-* `request = streams.httpRequest(options)` creates the wrapper. The options are the same as in node's `http.request` call, with two extra options: `lowMark` and `highMark` which let you set the low and high water mark values for buffering (in bytes or characters depending on encoding). Note that these values are only hints as the data is received in chunks.
+* `request = streams.httpRequest(options)` creates the wrapper. The options are the following:
+** `method`: the HTTP method, `'GET'` by default.
+** `headers`:  the HTTP headers
+** `url`: the requested URL (with query string if necessary). 
+** `proxy.url`: the proxy URL
+** `lowMark` and `highMark`: low and high water mark values for buffering (in bytes or characters depending on encoding). Note that these values are only hints as the data is received in chunks.
 * `request.write(data)` sends data to the server (POST or PUT method). Returns `this` for chaining.
 * `request.end()` signals the end of the send operation. Returns `this` for chaining.
 
