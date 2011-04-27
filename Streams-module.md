@@ -8,17 +8,26 @@ For a simple example of this API in action, see [[https://github.com/Sage/stream
 
 Note: this API is still very incomplete but will be completed soon.
 
-## Core stream wrapper
+## Readable stream
 
-All the input stream wrappers derive from the core wrapper. The core wrapper is not exposed directly but it provides the following properties and methods:
+All the readable stream wrappers derive from the wrapper. The readable stream wrapper is not exposed directly but it provides the following properties and methods:
 
 * `data = stream.read(_, [len])` reads asynchronously from the stream and returns a `string` or a `Buffer` depending on the encoding. If a `len` argument is passed, the `read` call returns when `len` characters or bytes (depending on encoding) have been read, or when the underlying stream has emitted its `end` event. Without `len`, the read calls returns the data chunks as they have been emitted by the underlying stream. Once the end of stream has been reached, the `read` call returns `null`.
 * `data = stream.readAll(_)` reads till the end of stream. Equivalent to `stream.read(_, -1)`.
 * `stream = stream.stream` returns the underlying native node stream object. The native stream can be used to attach additional observers, for example.
 
+## Writable stream
+
+All the writable stream wrappers derive from the wrapper. The writable stream wrapper is not exposed directly but it provides the following properties and methods:
+
+* `request.write(data)` sends data to the server (POST or PUT method). Returns `this` for chaining.
+* `request.end()` signals the end of the send operation. Returns `this` for chaining.
+
 ## HTTP Client Request
 
-This is a wrapper around node's `http.ClientRequest`:
+This is a wrapper around node's `http.ClientRequest`.
+
+This stream is writable (see [[#Writable Stream]]).
 
 * `request = streams.httpRequest(options)` creates the wrapper. The options are the following:  
   * `method`: the HTTP method, `'GET'` by default.  
@@ -27,12 +36,10 @@ This is a wrapper around node's `http.ClientRequest`:
   * `proxy.url`: the proxy URL.  
   * `lowMark` and `highMark`: low and high water mark values for buffering (in bytes or characters depending 
   on encoding). Note that these values are only hints as the data is received in chunks.  
-* `request.write(data)` sends data to the server (POST or PUT method). Returns `this` for chaining.
-* `request.end()` signals the end of the send operation. Returns `this` for chaining.
 
 ## HTTP Client Response
 
-This is a wrapper around node's `http.ClientResponse`:
+This is a wrapper around node's `http.ClientResponse`
 
 * `response = request.response(_)` returns the response stream.
 * `data = response.read(_, [len])` (see core stream above).
