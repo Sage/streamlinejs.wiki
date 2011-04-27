@@ -27,7 +27,7 @@ All the writable stream wrappers derive from the wrapper. The writable stream wr
 
 This is a wrapper around node's `http.ClientRequest`.
 
-This stream is writable (see [[#Writable Stream]]).
+This stream is writable (see Writable Stream above).
 
 * `request = streams.httpRequest(options)` creates the wrapper. The options are the following:  
   * `method`: the HTTP method, `'GET'` by default.  
@@ -41,9 +41,9 @@ This stream is writable (see [[#Writable Stream]]).
 
 This is a wrapper around node's `http.ClientResponse`
 
+This stream is readable (see Readable Stream above).
+
 * `response = request.response(_)` returns the response stream.
-* `data = response.read(_, [len])` (see core stream above).
-* `data = response.readAll(_)` (see core stream above).
 * `status = response.statusCode` returns the HTTP status code.
 * `headers = response.headers` returns the HTTP response headers.
 * `response.checkStatus(statuses)` throws an error if the status is not in the `statuses` array. If only one status is expected, it may be passed directly as an integer rather than as an array. Returns `this` for chaining.
@@ -51,6 +51,8 @@ This is a wrapper around node's `http.ClientResponse`
 ## HTTP Server Request
 
 This is a wrapper around node's `http.ServerRequest`:
+
+This stream is readable (see Readable Stream above).
 
 * `request = streams.httpServerRequest(req, [options])` returns a wrapper around `req`, an `http.ServerRequest` object. The `options` parameter can be used to pass `lowMark` and `highMark` values.
 * `method = request.method` (same as `http.ServerRequest`)
@@ -60,5 +62,19 @@ This is a wrapper around node's `http.ServerRequest`:
 * `httpVersion = request.httpVersion` (same as `http.ServerRequest`)
 * `connection = request.connection` (same as `http.ServerRequest`)
 * `socket = request.socket` (same as `http.ServerRequest`)
-* `data = response.read(_, [len])` (see core stream above).
-* `data = response.readAll(_)` (see core stream above).
+
+## TCP and Socket clients
+
+These are wrappers around node's `net.createConnection`:
+
+* `client = streams.tcpClient(port, host, [options])` returns a TCP connection client. 
+* `client = streams.socketClient(path, [options])` returns a socket client. 
+* `stream = client.connect(_)` connects the client and returns a network stream.
+
+The `options` parameter of the constructor provide options for the stream (`lowMark` and `highMark`). If you want different options for `read` and `write` operations, you can specify them by creating `options.read` and `options.write` sub-objects inside `options`.
+
+## Network Stream
+
+This is a wrapper around streams returned by TCP and socket clients:
+
+These streams is both readable and writale (see Readable Stream and Writable Stream above).
