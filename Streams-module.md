@@ -91,8 +91,6 @@ This is a wrapper around node's `http.Server` object:
 * `server = stream.httpServer(requestListener, [options])` creates the wrapper. `requestListener` is called as `requestListener(request, response, _)` where `request` and `response` are wrappers around `http.ServerRequest` and `http.ServerResponse`.
 * `emitter = server.emitter` returns the underlying emitter object.
 
-Note: the methods that don't return any value return `this` instead, for chaining.
-
 ## TCP and Socket clients
 
 These are wrappers around node's `net.createConnection`:
