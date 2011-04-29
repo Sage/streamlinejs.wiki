@@ -6,24 +6,27 @@ For a bit more background on this design, you can read this: [[http://bjouhier.w
 
 For a simple example of this API in action, see [[https://github.com/Sage/streamlinejs/blob/master/examples/googleClient_.js]]
 
-Note: this API is still very incomplete but will be completed soon.
-
 ## Readable stream
 
 All readable stream wrappers derive from the wrapper. The readable stream wrapper has the following API:
 
-* `streamw = new stream.ReadableStream(stream, [options])` creates a readable stream wrapper.
+* `stream = new stream.ReadableStream(stream, [options])` creates a readable stream wrapper.
 * `data = stream.read(_, [len])` reads asynchronously from the stream and returns a `string` or a `Buffer` depending on the encoding. If a `len` argument is passed, the `read` call returns when `len` characters or bytes (depending on encoding) have been read, or when the underlying stream has emitted its `end` event. Without `len`, the read calls returns the data chunks as they have been emitted by the underlying stream. Once the end of stream has been reached, the `read` call returns `null`.
 * `data = stream.readAll(_)` reads till the end of stream. Equivalent to `stream.read(_, -1)`.
-* `stream = stream.stream` returns the underlying native node stream object. The native stream can be used to attach additional observers, for example.
+* `emitter = stream.emitter` returns the underlying emitter stream. The emitter stream can be used to attach additional observers, for example.
+* `emitter = stream.unwrap()` unwraps the stream and returns the underlying stream. The stream wrapper is unusable after this call.
 
 ## Writable stream
 
 All writable stream wrappers derive from the wrapper. The writable stream wrapper has the following API:
 
-* `streamw = new stream.WritableStream(stream, [options])` creates a writable stream wrapper.
-* `request.write(data)` sends data to the server (POST or PUT method). Returns `this` for chaining.
+* `stream = new stream.WritableStream(stream, [options])` creates a writable stream wrapper.
+* `request.write(_, data)` sends data to the server (POST or PUT method). Returns `this` for chaining.
 * `request.end()` signals the end of the send operation. Returns `this` for chaining.
+* `emitter = stream.emitter` returns the underlying emitter stream. The emitter stream can be used to attach additional observers, for example.
+* `emitter = stream.unwrap()` unwraps the stream and returns the underlying stream. The stream wrapper is unusable after this call.
+
+The `write` operation is asynchronous because it _drains_ the stream if necessary. If you have a lot of small write operations to perform and you don't want the overhead of draining at every step, you can write to the underlying stream with `stream.emitter.write(data)` most of the time and call `stream.write(_, data)` once in a while to drain.
 
 ## HTTP Client Request
 
@@ -56,7 +59,7 @@ This is a wrapper around node's `http.ServerRequest`:
 
 This stream is readable (see Readable Stream above).
 
-* `request = streams.httpServerRequest(req, [options])` returns a wrapper around `req`, an `http.ServerRequest` object. The `options` parameter can be used to pass `lowMark` and `highMark` values.
+* `request = new HttpServerRequest(req, [options])` returns a wrapper around `req`, an `http.ServerRequest` object. The `options` parameter can be used to pass `lowMark` and `highMark` values.
 * `method = request.method` (same as `http.ServerRequest`)
 * `url = request.url` (same as `http.ServerRequest`)
 * `headers = request.headers` (same as `http.ServerRequest`)
@@ -64,6 +67,31 @@ This stream is readable (see Readable Stream above).
 * `httpVersion = request.httpVersion` (same as `http.ServerRequest`)
 * `connection = request.connection` (same as `http.ServerRequest`)
 * `socket = request.socket` (same as `http.ServerRequest`)
+
+## HTTP Server Response
+
+This is a wrapper around node's `http.ServerResponse`:
+
+This stream is writable (see Readable Stream above).
+
+* `response = new HttpServerResponse(resp, [options])` returns a wrapper around `resp`, an `http.ServerResponse` object.
+* `response.writeContinue()` (same as `http.ServerResponse`)
+* `response.writeHead(head)` (same as `http.ServerResponse`)
+* `response.setHeader(name, value)` (same as `http.ServerResponse`)
+* `value = response.writeHead(head)` (same as `http.ServerResponse`)
+* `response.removeHeader(name)` (same as `http.ServerResponse`)
+* `response.addTrailers(trailers)` (same as `http.ServerResponse`)
+
+Note: the methods that don't return any value return `this` instead, for chaining.
+
+## HTTP Server
+
+This is a wrapper around node's `http.Server` object:
+
+* `server = stream.httpServer(requestListener, [options])` creates the wrapper. `requestListener` is called as `requestListener(request, response, _)` where `request` and `response` are wrappers around `http.ServerRequest` and `http.ServerResponse`.
+* `emitter = server.emitter` returns the underlying emitter object.
+
+Note: the methods that don't return any value return `this` instead, for chaining.
 
 ## TCP and Socket clients
 
@@ -79,4 +107,4 @@ The `options` parameter of the constructor provide options for the stream (`lowM
 
 This is a wrapper around streams returned by TCP and socket clients:
 
-These streams is both readable and writale (see Readable Stream and Writable Stream above).
+These streams is both readable and writable (see Readable Stream and Writable Stream above).
