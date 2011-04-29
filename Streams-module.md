@@ -72,7 +72,7 @@ This stream is readable (see Readable Stream above).
 
 This is a wrapper around node's `http.ServerResponse`:
 
-This stream is writable (see Readable Stream above).
+This stream is writable (see Writable Stream above).
 
 * `response = new HttpServerResponse(resp, [options])` returns a wrapper around `resp`, an `http.ServerResponse` object.
 * `response.writeContinue()` (same as `http.ServerResponse`)
