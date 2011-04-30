@@ -88,7 +88,9 @@ Note: the methods that don't return any value return `this` instead, for chainin
 
 This is a wrapper around node's `http.Server` object:
 
-* `server = stream.httpServer(requestListener, [options])` creates the wrapper. `requestListener` is called as `requestListener(request, response, _)` where `request` and `response` are wrappers around `http.ServerRequest` and `http.ServerResponse`.
+* `server = new HttpServer(requestListener, [options])` creates the wrapper. `requestListener` is called as `requestListener(request, response, _)` where `request` and `response` are wrappers around `http.ServerRequest` and `http.ServerResponse`.
+* `server.listen(_, port, [host])` 
+* `server.listen(_, path)` 
 * `emitter = server.emitter` returns the underlying emitter object.
 
 ## TCP and Socket clients
