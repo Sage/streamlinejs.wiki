@@ -45,7 +45,7 @@ or as:
 
 You can also implement this behavior in regular Javascript APIs (non-streamlined) by adding one line of code at the beginning of every asynchronous function:
 
-    var future = require("streamline/lib/future").future;
+    var future = require("streamlib/lib/future").future;
 
     function myAsyncFunc(arg1, arg2, callback) {
       if (!callback) return future.call(this, myAsyncFunc, arguments, 2);
