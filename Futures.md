@@ -28,6 +28,7 @@ You can use futures to parallelize operations on an array. For example, the foll
     }
 
 Note: the `flows` module is part of the [streamline-util](https://github.com/Sage/streamline-util) project.
+
 Of course, `lineCounts` is another streamline function. So you can call it without any callback; it will return a `future` which resolves into an array of line counts. You can call it either as:
 
     // classical way: pseudo-synchronous
