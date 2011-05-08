@@ -24,9 +24,7 @@ You can use futures to parallelize operations on an array. For example, the foll
         return countLines(path1);
       });
       // collect the results into an array
-      return flows.map(_, futures, function(_, future) {
-        return future(_);
-      });
+      return flows.collect(_, futures);
     }
 
 Of course, `lineCounts` is another streamline function. So you can call it without any callback; it will return a `future` which resolves into an array of line counts. You can call it either as:
