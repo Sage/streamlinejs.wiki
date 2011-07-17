@@ -19,6 +19,8 @@ The scripts loaded with `require` are also automatically recompiled if you run y
 
 ## CoffeeScript
 
+Note: this section is obsolete. The !!STREAMLINE!! directive has been deprecated. Instead, you need to call your file `xxx_.coffee` if you want coffee-streamline to transform it.
+
 The `coffee-streamline` script accepts the same commmand line options as the regular `coffee` script. So you can use it to compile streamline CoffeeScript source. You just need to include the following line into your streamline source files:
 
     # !!STREAMLINE!!
