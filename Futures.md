@@ -1,7 +1,7 @@
 If you omit the callback (or pass a `null` callback) when calling a streamline function, the function will execute synchronously and return a _future_. The _future_ is just a function that you can call later to obtain a result. Let us see how it works on an example:
 
     function countLines(path, _) {
-      return fs.readFile(path, _).split('\n').length;
+      return fs.readFile(path, "utf8", _).split('\n').length;
     }
     
     function compareLineCounts(path1, path2, _) {
