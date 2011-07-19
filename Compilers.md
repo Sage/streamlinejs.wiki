@@ -2,19 +2,22 @@
 
 The `node-streamline` script can be used to compile one or more scripts. The command line options are similar to CoffeeScript (with additional options to control how output lines are formatted):
 
-    -c,  --compile         compile *_.js files and save as *.js files
-    -f,  --force           force recompilation of files that have not been modified.
-    -v,  --verbose         displays the names of files being compiled.
-    -li, --lines-ignore    don't do anything special with line numbers.
-    -lm, --lines-mark      insert a comment with original line number at the beginning of lines.
-    -lp, --lines-preserve  rearrange output so that lines number match (to get correct line numbers in stack traces).
-    -h,  --help            displays this help message.
+```
+-c,  --compile         compile *_.js files and save as *.js files
+-f,  --force           force recompilation of files that have not been modified.
+-v,  --verbose         displays the names of files being compiled.
+-li, --lines-ignore    don't do anything special with line numbers.
+-lm, --lines-mark      insert a comment with original line number at the beginning of lines.
+-lp, --lines-preserve  rearrange output so that lines number match (to get correct line numbers in stack traces).
+-h,  --help            displays this help message.
+```
 
-For example
+For example:
 
-    node-streamline -c .           # recompiles all modified *_.js scripts in current tree
-    node-streamline -f -v -c lib   # compiles all *_.js scripts in 'lib' in verbose mode. 
-
+```sh
+node-streamline -c .           # recompiles all modified *_.js scripts in current tree
+node-streamline -f -v -c lib   # compiles all *_.js scripts in 'lib' in verbose mode. 
+```
 Note: the `-f` and `-v` options must come before the `-c` option.
 
 The scripts loaded with `require` are also automatically recompiled if you run you main script with `node-streamline` or if you call `require('streamline')` at the beginning of your main script. So you do not have to recompile manually before running your program. But the compiler is handy if you want to produce files for other environments than node (browser for example).
