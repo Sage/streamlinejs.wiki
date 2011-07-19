@@ -23,6 +23,12 @@ Note: the `-f` and `-v` options must come before the `-c` option.
 
 The scripts loaded with `require` are also automatically recompiled if you run you main script with `node-streamline` or if you call `require('streamline')` at the beginning of your main script. So you do not have to recompile manually before running your program. But the compiler is handy if you want to produce files for other environments than node (browser for example).
 
+Note: you can also control line numbering / folding by setting a line option inside the source file. If you do so, the file level setting will override the options that you specified on the command line. Here is an example:
+
+```javascript
+// streamline.options = { "lines": "ignore" }
+```
+
 ## CoffeeScript
 
 The `coffee-streamline` script can be used to run _streamlined_ CoffeeScript code. You just need to call your streamline CoffeeScript source files `xxx_.coffee`. The `coffee-streamline` script will apply the streamline transform if it detects the `-` character before the `.coffee` extension.
