@@ -18,6 +18,7 @@ For example:
 node-streamline -c .           # recompiles all modified *_.js scripts in current tree
 node-streamline -f -v -c lib   # compiles all *_.js scripts in 'lib' in verbose mode. 
 ```
+
 Note: the `-f` and `-v` options must come before the `-c` option.
 
 The scripts loaded with `require` are also automatically recompiled if you run you main script with `node-streamline` or if you call `require('streamline')` at the beginning of your main script. So you do not have to recompile manually before running your program. But the compiler is handy if you want to produce files for other environments than node (browser for example).
