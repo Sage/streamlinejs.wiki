@@ -2,13 +2,13 @@ You can use streamline with Cloud9. Here are some instructions to get started wi
 
 Install streamline locally:
 
-```sh
+```bash
 npm install streamline
 ```
 
 Install Cloud9 locally:
 
-```sh
+```bash
 git clone https://github.com/ajaxorg/cloud9.git
 cd cloud9
 mkdir ~/myproject
