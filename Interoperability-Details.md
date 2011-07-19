@@ -46,4 +46,4 @@ Note: the _safe_ option is more or less equivalent to the _fast_ option with a `
 
 ## Other wrappers
 
-Streamline provides the built-in `__wrapOut` wrapper to handle APIs that follow the node conventions. If you need to call non standard APIs that use a different callback signature, you can provide your own wrappers. There is one gotcha, though: you have to follow a special naming convention and call these wrappers `__wrapXxx` because streamline needs to transform these wrapper calls in a special way.
+Streamline provides the built-in `__wrapOut` wrapper to handle external APIs that follow the node conventions. If you need to call non standard APIs that use a different callback signature, you can provide your own wrappers. There is one gotcha, though: you have to follow a special naming convention and call these wrappers `__wrapXxx` because streamline needs to transform these wrapper calls in a special way.
