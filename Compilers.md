@@ -2,13 +2,13 @@
 
 The `node-streamline` script can be used to compile one or more scripts. The command line options are similar to CoffeeScript (with additional options to control how output lines are formatted):
 
-    -c, --compile          compile *_.js files and save as *.js files
-    -f, --force            force recompilation of files that have not been modified.
-    -v, --verbose          displays the names of files being compiled.
+    -c,  --compile         compile *_.js files and save as *.js files
+    -f,  --force           force recompilation of files that have not been modified.
+    -v,  --verbose         displays the names of files being compiled.
     -li, --lines-ignore    don't do anything special with line numbers.
     -lm, --lines-mark      insert a comment with original line number at the beginning of lines.
     -lp, --lines-preserve  rearrange output so that lines number match (to get correct line numbers in stack traces).
-    -h, --help             displays this help message.
+    -h,  --help            displays this help message.
 
 For example
 
@@ -25,4 +25,4 @@ The `coffee-streamline` script can be used to run _streamlined_ CoffeeScript cod
 
 If you want to compile _streamlined_ CoffeeScript source to Javascript, you have to do two passes: a first pass with `coffee -c` to generate the `xxx_.js` files, and a second pass with `node-streamline -c` to generate `xxx.js` from `xxx_.js`.
 
-Limitation: this compilation process does not work with _main_ scripts that contain asynchronous calls at top level (like the `diskUsage` examples) but it should work with all _library_ modules that define asynchronous functions but don't call them from their top level script. 
+Limitation: this compilation process does not work with _main_ modules that contain asynchronous calls at top level (like the `diskUsage` examples) but it should work with all _library_ modules that define asynchronous functions but don't call them from their top level script. 
