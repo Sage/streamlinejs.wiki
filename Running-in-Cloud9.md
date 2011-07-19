@@ -2,14 +2,18 @@ You can use streamline with Cloud9. Here are some instructions to get started wi
 
 Install streamline locally:
 
-    npm install streamline
+```sh
+npm install streamline
+```
 
 Install Cloud9 locally:
 
-    git clone https://github.com/ajaxorg/cloud9.git
-    cd cloud9
-    mkdir ~/myproject
-    node bin/cloud9.js -w ~/myproject
+```sh
+git clone https://github.com/ajaxorg/cloud9.git
+cd cloud9
+mkdir ~/myproject
+node bin/cloud9.js -w ~/myproject
+```
 
 Inside Cloud9 IDE, create 3 Javascript files in the `myproject` folder:
 
