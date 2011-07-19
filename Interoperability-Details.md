@@ -24,7 +24,7 @@ This option increases the size of the generated code and generates less efficien
 
 ## The fast option
 
-With this option, streamline does not add any `try/catch` logic to the generated code. So you get optimal performance. 
+With this option, streamline does not add any `try/catch` logic to the callback flow. So you get optimal performance. 
 
 This option can be set by including the following comment in the source file:
 
