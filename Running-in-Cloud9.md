@@ -13,32 +13,38 @@ Install Cloud9 locally:
 
 Inside Cloud9 IDE, create 3 Javascript files in the `myproject` folder:
 
-    // server.js:
-    var http = require('http');
-    require('streamline');
-    var foo = require('./foo');
-    
-    http.createServer(function (req, res) {
-      foo.dispatch(req, res, function(err) {
-        if (err) {
-          res.writeHead(500, { "Content-Type": "text/plain" });
-          res.end(err.message + "\n" + err.stack);
-        }
-      });
-    }).listen(8124, "127.0.0.1");
-    console.log('Server running at http://127.0.0.1:8124/');
--
-    // foo_.js
-    var fs = require('fs');
-    
-    exports.dispatch = function(request, response, _) {
-      var files = fs.readdir('/', _).join('\n');
-      response.writeHead(200, { "Content-Type": "text/plain" });
-      response.end(files);
+```javascript
+// server.js:
+var http = require('http');
+require('streamline');
+var foo = require('./foo');
+
+http.createServer(function (req, res) {
+  foo.dispatch(req, res, function(err) {
+    if (err) {
+      res.writeHead(500, { "Content-Type": "text/plain" });
+      res.end(err.message + "\n" + err.stack);
     }
--
-    // foo.js 
-    empty
+  });
+}).listen(8124, "127.0.0.1");
+console.log('Server running at http://127.0.0.1:8124/');
+```
+
+```javascript
+// foo_.js
+var fs = require('fs');
+
+exports.dispatch = function(request, response, _) {
+  var files = fs.readdir('/', _).join('\n');
+  response.writeHead(200, { "Content-Type": "text/plain" });
+  response.end(files);
+}
+```
+
+```javascript
+// foo.js 
+<empty>
+```
 
 Then, click on the run button and choose `server.js` as main script to run.
 
