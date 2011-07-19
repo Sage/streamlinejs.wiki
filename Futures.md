@@ -39,6 +39,7 @@ Of course, this `lineCounts` function is another streamline function. So you can
 // classical way: pseudo-synchronous
 var counts = lineCounts(paths, _);
 ```
+
 or as:
 
 ```javascript
@@ -60,6 +61,7 @@ function myAsyncFunc(arg1, arg2, callback) {
   // myAsyncFunc body goes here
 }
 ```
+
 The last parameter of the `future` function is the index of the `callback` parameter. If you omit it, `future` will assume that the callback is the last parameter (so it could be omitted in the example above).
 
 If you are interested by the more academic aspects of this design, you can read this: [[http://bjouhier.wordpress.com/2011/04/04/currying-the-callback-or-the-essence-of-futures/]]
