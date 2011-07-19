@@ -1,4 +1,4 @@
-Streamline allows you to take advantage of all features of the Javascript language in your code. The transformation engine knows how to deal with loops, exception handling, ... and tries to generate code that preserve the semantics of the code that you write.  There are nevertheless a few limitations and a few things that you need to know.
+Streamline allows you to take advantage of all features of the Javascript language in your code. The transformation engine knows how to deal with loops, exception handling, ... and generates code that preserves the semantics of the code that you write.  There are nevertheless a few limitations and a few things that you need to know.
 
 ## Unsupported Javascript constructs
 
