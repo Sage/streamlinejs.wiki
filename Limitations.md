@@ -38,7 +38,7 @@ Streamline guarantees correct sequencing of statements but does not guarantee th
 
 ```javascript
 f(g(1), h(_, 2));
-````
+```
 
 Streamline will generate code that evaluates the second argument (`h(_, 2)`) before the first one (`g(1)`). As a general rule, streamline will evaluate asynchronous subexpressions before the synchronous ones. So you should not write code that relies on the order in which subexpressions will be evaluated (this is dangerous practice anyway).
 
