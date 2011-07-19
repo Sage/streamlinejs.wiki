@@ -35,7 +35,7 @@ This option can be set by including the following comment in the source file:
 If you use this option, you have to be careful when calling external libraries that haven't been written with streamline. You need to protect these calls with a special callback wrapper. For example:
 
 ```javascript
-// var count = fs.readFile(path, "utf8", __wrapOut(_)).split('\n');
+var count = fs.readFile(path, "utf8", __wrapOut(_)).split('\n');
 ```
 
 The `__wrapOut` wrapper will ensure that exceptions that get thrown from the callback flow will be correctly propagated. You need this wrapper in all _external_ function calls (including innocuous-looking calls like `process.nextTick`) but not on calls to _streamlined_ functions.
