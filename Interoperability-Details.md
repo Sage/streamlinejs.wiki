@@ -8,7 +8,7 @@ There is nevertheless one area that deserves a bit of attention: exception handl
 
 ## The safe option
 
-The safe option the default option. With this option, streamline will add `try/catch` logic in the generated code to guarantee that exceptions thrown by callbacks will be properly caught and propagated.
+The safe option the default option. With this option, streamline will add `try/catch` logic in the callback flows to guarantee that exceptions thrown by callbacks will be properly caught and propagated.
 
 ## The pedantic option
 
