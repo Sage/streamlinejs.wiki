@@ -4,7 +4,7 @@ There is nevertheless one area that deserves a bit of attention: exception handl
 
 * a _safe_ option for those who don't want to worry about the details and are ready to pay a slight performance hit.
 * a _fast_ option for those who care about details and want optimal code.
-* a _pedantic_ option for those who have strong principles and are ready to sacrifice performance for them.
+* a _pedantic_ option for those who have strong principles about async APIs and are ready to sacrifice performance for them.
 
 ## The safe option
 
