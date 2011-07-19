@@ -3,29 +3,26 @@
 The `node-streamline` script can be used to compile one or more scripts. The command line options are similar to CoffeeScript (with additional options to control how output lines are formatted):
 
     -c, --compile          compile *_.js files and save as *.js files
-    -o, --output           set the directory for compiled files
-    -li, --lines-ignore    don't do anything special with line numbers
+    -f, --force            force recompilation of files that have not been modified.
+    -v, --verbose          displays the names of files being compiled.
+    -li, --lines-ignore    don't do anything special with line numbers.
     -lm, --lines-mark      insert a comment with original line number at the beginning of lines.
     -lp, --lines-preserve  rearrange output so that lines number match (to get correct line numbers in stack traces).
+    -h, --help             displays this help message.
 
 For example
 
-    node-streamline -c .           # recompiles all *_.js scripts in current tree
-    node-streamline -o out -c lib  # compiles all *_.js scripts in 'lib' and put the compiled files under 'out'
+    node-streamline -c .           # recompiles all modified *_.js scripts in current tree
+    node-streamline -f -v -c lib   # compiles all *_.js scripts in 'lib' in verbose mode. 
 
-Note: the `-o` option must come first
+Note: the `-f` and `-v` options must come before the `-c` option.
 
 The scripts loaded with `require` are also automatically recompiled if you run you main script with `node-streamline` or if you call `require('streamline')` at the beginning of your main script. So you do not have to recompile manually before running your program. But the compiler is handy if you want to produce files for other environments than node (browser for example).
 
 ## CoffeeScript
 
-Note: this section is obsolete. The !!STREAMLINE!! directive has been deprecated. Instead, you need to call your file `xxx_.coffee` if you want coffee-streamline to transform it.
+The `coffee-streamline` script can be used to run _streamlined_ CoffeeScript code. You just need to call your streamline CoffeeScript source files `xxx_.coffee`. The `coffee-streamline` script will apply the streamline transform if it detects the `-` character before the `.coffee` extension.
 
-The `coffee-streamline` script accepts the same commmand line options as the regular `coffee` script. So you can use it to compile streamline CoffeeScript source. You just need to include the following line into your streamline source files:
+If you want to compile _streamlined_ CoffeeScript source to Javascript, you have to do two passes: a first pass with `coffee -c` to generate the `xxx_.js` files, and a second pass with `node-streamline -c` to generate `xxx.js` from `xxx_.js`.
 
-    # !!STREAMLINE!!
-
-For example, you can compile the diskUsage*.coffee examples and put the result of the compilation in an `output` directory with the following commands:
-
-    % mkdir output
-    % coffee-streamline -o output -c examples
+Limitation: this compilation process does not work with _main_ scripts that contain asynchronous calls at top level (like the `diskUsage` examples) but it should work with all _library_ modules that define asynchronous functions but don't call them from their top level script. 
