@@ -67,6 +67,6 @@ So, it will correctly transform this call. On the other hand, streamline may bec
 
 To limit the risks of someone taking chances with `arguments`,  streamline disallows access to this special variable by default (except for the `apply` call described above). But you can still access `arguments` if you really need to and if you know what you are doing: you just have to set a special option at the top of your file:
 
-```
+```javascript
 // streamline.options = { "ninja": true }
 ```
