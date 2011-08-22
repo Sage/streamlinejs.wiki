@@ -53,7 +53,7 @@ In these statements, `g(1)` will be evaluated first and `h(_, 2)` will _not_ be 
 
 Note: the transformation engine could be modified to preserve evaluation order in all cases but then the generated code would grow significantly and would be harder to read and debug. I find it preferable to generate lean code and require the programmer to stick to sane programming practices.
 
-## The special `arguments` variable
+## The special arguments variable
 
 The special `arguments` variable must be handled with care inside streamlined functions.
 
