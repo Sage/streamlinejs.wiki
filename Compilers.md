@@ -38,6 +38,7 @@ The `node-streamline` script can be used to compile one or more scripts. The com
 -c,  --compile         compile *_.js files and save as *.js files
 -f,  --force           force recompilation of files that have not been modified.
 -v,  --verbose         displays the names of files being compiled.
+     --fibers          target the fibers runtime.
 -li, --lines-ignore    don't do anything special with line numbers.
 -lm, --lines-mark      insert a comment with original line number at the beginning of lines.
 -lp, --lines-preserve  rearrange output so that lines number match (to get correct line numbers in stack traces).
