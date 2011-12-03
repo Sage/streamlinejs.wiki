@@ -1,3 +1,35 @@
+## Files setup
+
+To create a module called `myModule`, put your _streamlined_ source in a file called `myModule_.js`.
+
+Then you have several options:
+
+1. You can _compile_ your module with `node-streamline -c`. This will create a file called `myModule.js` that you can directly run with the `node` command,
+or _require_ from a normal node program.
+2. You can run the module with `node-streamline myModule_` or require it as `require('myModule_')` from a program that you launch with `node-streamline`. 
+If you choose this option, the `myModule.js` file will not be created.
+3. You can run the module with `node-streamline myModule` or require it as `require('myModule')` from a program that you launch with `node-streamline`. 
+If you choose this option, you have to create an empty `myModule.js` file to initiate the process.
+4. You can load source and transform it _on the fly_ with the `transform` API.
+
+Option 1 is ideal for production code, as your transformed module will be loaded standalone. The transformation engine will not be loaded.
+
+Option 2 is your best option if you do not want to save the transformed code to disk.
+
+Option 3 is ideal for the development phase if you do not have a build script. 
+The files will only be recompiled if the source has changed (so you won't get the overhead every time you launch your program).
+The transformed source will be available on disk, and will be loaded by the debugger (because you require `myModule`, not `myModule_`).
+Also, this option makes the switch to production really easy: recompile the whole tree and run with `node` rather than with `node-streamline`.
+
+Option 4 is reserved for advanced scenarios where the code is transformed on the fly.
+
+There is an alternative to running your application with `node-streamline`: 
+you can call `require('streamline')` from your main script and then run it with `node`. 
+Modules that are required (directly or indirectly) by your main script will be transformed on demand.
+
+Note: streamline can also transform vanilla Javascript files that don't use CommonJS modules and don't target node. 
+So you can compile them (option 1) and load them directly in the browser from a `<script>` directive.
+
 ## Javascript
 
 The `node-streamline` script can be used to compile one or more scripts. The command line options are similar to CoffeeScript (with additional options to control how output lines are formatted):
