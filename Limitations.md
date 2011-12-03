@@ -1,6 +1,6 @@
 Streamline allows you to take advantage of all features of the Javascript language in your code. The transformation engine knows how to deal with loops, exception handling, ... and generates code that preserves the semantics of the code that you write.  There are nevertheless a few limitations and a few things that you need to know.
 
-== Unsupported Javascript constructs
+## Unsupported Javascript constructs
 
 Labeled `break` and `continue` statements are not supported in callback mode yet. For example:
 
@@ -32,7 +32,7 @@ case 4:
 
 Note: these limitations can be overcome. It just requires more work and testing. I may add support for labeled statements at some point but I don't intend to fix the `switch/case` limitation at this point as it encourages questionable programming style. Also, the _fibers_ version does not have these limitations.
 
-== Evaluation order
+## Evaluation order
 
 Streamline guarantees correct sequencing of statements but does not guarantee that all the subexpressions of a given statement will be evaluated as you would expect them to be. For example:
 
@@ -53,7 +53,7 @@ In these statements, `g(1)` will be evaluated first and `h(_, 2)` will _not_ be 
 
 Note: the transformation engine could be modified to preserve evaluation order in all cases but then the generated code would grow significantly and would be harder to read and debug. I find it preferable to generate lean code and require the programmer to stick to sane programming practices. Also, the _fibers_ mode is different: it generates simpler code that always preserves evaluation order.
 
-== The _arguments_ variable
+## The _arguments_ variable
 
 The special `arguments` variable must be handled with care inside streamlined functions.
 
