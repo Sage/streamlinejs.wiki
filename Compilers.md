@@ -1,4 +1,39 @@
-## Files setup
+## Version 0.2 Files setup (obsolete)
+
+The easiest way to write streamline code is to put the following line at the top of your module:
+
+``` javascript
+if (!require('streamline/module')(module)) return;
+```
+
+Then you can use the `_` marker anywhere in your module:
+
+```javascript
+function lineCount(path, _) {
+  return fs.readFile(path, "utf8", _).split('\n').length;
+}
+```
+
+You can run your module with `node-streamline`:
+
+```sh
+node-streamline myModule
+```
+
+The code will be automatically transformed and the transformed files will be cached under `~/.streamline`.
+
+You can also run your module with `node`:
+
+```sh
+node myModule
+```
+
+If you run with `node`, streamline will create (and delete) a temporary copy of your source file.
+So you need r/w access to the module's directory. 
+Note that only the main module will be copied, the streamline modules that are _required_ by the main module 
+won't be copied so you don't need r/w access to all directories.
+
+## Version 0.1 Files setup (obsolete)
 
 To create a module called `myModule`, put your _streamlined_ source in a file called `myModule_.js`.
 
