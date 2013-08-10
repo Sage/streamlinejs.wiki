@@ -4,7 +4,7 @@ The _fast_ mode is designed to optimize function calls between streamlined funct
 
 ## Calling asynchronous functions
 
-To call a streamlined function from another streamlined functions, just use the usual `_` syntax:
+To call a streamlined function from another streamlined function, just use the usual `_` syntax:
 ``` javascript
 var result = f(_);
 ```
