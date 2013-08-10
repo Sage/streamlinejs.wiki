@@ -28,6 +28,8 @@ The previous `stat` example can be rewritten as:
 var stat = require('streamline-fs').stat(filename, _);
 ```
 
+Note: `streamline-fs` fixes the odd callback signature of `fs.exists`.
+
 ## Futures
 
 The fast mode also requires a syntax element to distinguish calls that create futures from other calls. Instead of omitting the `_` parameter or passing `null` you have to pass `void _` (think of it as _undefined underscore_). For example:
