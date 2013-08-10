@@ -42,7 +42,7 @@ var stat = statFuture(_);
 
 ## Calling a streamlined function with a callback
 
-When you use streamline in fast mode your streamlined functions are _not_ transformed into regular async functions with the usual node.js callback signature. So you cannot call them directly with a callback, you have to use the special `_ >> callback` syntax.
+When you use streamline in fast mode your streamlined functions are _not_ transformed into regular async functions with the usual node.js callback signature. So you cannot call them directly with a callback; you have to use the special `_ >> callback` syntax.
 
 For example, in non-fast mode, you can write:
 ```
@@ -64,7 +64,7 @@ Think of `>>` as meaning _leaving_ streamline-fast.
 
 ## Calling a streamlined function from an event handler
 
-As streamlined functions are not transformed into regular async functions you cannot call them directly from event handlers, you need a special syntax: `_ << function(_) { ... }`
+As streamlined functions are not transformed into regular async functions you cannot call them directly from event handlers either; you need a special syntax: `_ << function(_) { ... }`
 
 For example, in non-fast mode you can write (see [FAQ](https://github.com/Sage/streamlinejs/blob/master/FAQ.md)):
 ``` javascript
