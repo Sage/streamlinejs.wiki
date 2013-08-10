@@ -38,4 +38,92 @@ var statFuture = require('streamline-fs').stat(filename, void _);
 var stat = statFuture(_);
 ```
 
-## 
+## Calling a streamlined function with a callback
+
+When you use streamline in fast mode your streamlined functions are _not_ transformed into regular async functions with the usual node.js callback signature. So you cannot call them directly with a callback, you have to use the special `_ >> callback` syntax.
+
+For example, in non-fast mode, you can write:
+```
+function f(_) { ... }
+
+f(function(err, result) {
+  // ...
+});
+```
+In fast mode, you have to write:
+``` javascript
+function f(_) { ... }
+
+f(_ >> function(err, result) {
+  // ...
+});
+```
+Think of `>>` as meaning _leaving_ streamline-fast. 
+
+## Calling a streamlined function from an event handler
+
+As streamlined functions are not transformed into regular async functions you cannot call them directly from event handlers, you need a special syntax: `_ << function(_) { ... }`
+
+For example, in non-fast mode you can write (see [FAQ](https://github.com/Sage/streamlinejs/blob/master/FAQ.md)):
+``` javascript
+server.on('eventA', function(arg, _) {
+    // function has an _ parameter, you can use streamline
+}).on('eventB', function(arg, _) {
+    // streamline code
+});
+```
+
+In fast mode, you would write this as:
+``` javascript
+server.on('eventA', _ << function(arg, _) {
+    // function has an _ parameter, you can use streamline
+}).on('eventB', _ << function(arg, _) {
+    // streamline code
+});
+```
+Think of `<<` as meaning _entering_ streamline-fast.
+
+# Syntax Summary
+
+The fast mode does not impact streamline-to-streamline calls, except for futures but it impacts _boundary_ calls: when streamlined functions call normal callback-based functions, and when normal, event or callback-based functions call streamlined functions. The following table gives a summary of the _fast_ syntax:
+
+<table class="wikitable">
+<tr>
+<td>`result = f(_);`</td>
+<td>streamline calling streamlined function `f`</td>
+</tr>
+<tr>
+<td>`result = f(~_);`</td>
+<td>streamline calling normal callback-based function `f`</td>
+</tr>
+<tr>
+<td>`future = f(void _);`</td>
+<td>calling streamlined function `f` as a future</td>
+</tr>
+<tr>
+<td>`f(_ >> cb);`</td>
+<td>calling streamlined function `f` with a regular callback `cb`</td>
+</tr>
+<tr>
+<td>`on('event', _ << function(arg, _) { ... }`</td>
+<td>registering a streamlined function as an event handler</td>
+</tr>
+</table>
+## Enabling fast mode
+If you run your program with `_node` you can enable the fast mode by passing the `--fast` flag:
+``` javascript
+_node --fibers --fast myModule
+```
+If you run it with your own loader, just set the `fast` option when registering streamline:
+``` javascript
+require('streamline').register({
+  fibers: true,
+  fast: true,
+  cache: true
+});
+```
+## Miscellaneous
+
+The fast mode produces faster code in _fibers_ and _generators_ but it does not have any impact in _callback_ mode. It would be possible to take advantage of the additional directives to generate more efficient code in this case too but this has not yet been implemented.
+
+The fast syntax is accepted in non-fast mode. It is just ignored. This is useful if you are upgrading existing code to take advantage of the fast mode. It is likely that you won't get all the directives right the first time. But they won't break your code. So you can turn the `fast` option on to test the fast mode and still keep working code in non-fast mode.
