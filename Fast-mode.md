@@ -9,7 +9,7 @@ To call a streamlined function from another streamlined function, just use the u
 var result = f(_);
 ```
 
-To call a normal callback-based function, just use `~_` instead of `_`. For example:
+To call a normal callback-based function, just replace `_` by `~_`. For example:
 ``` javascript
 var stat = require('fs').stat(filename, ~_);
 ```
