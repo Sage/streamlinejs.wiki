@@ -104,7 +104,7 @@ The following table gives a summary of the _fast_ syntax:
 <td>streamline calling callback-based function f</td>
 </tr>
 <tr>
-<td>future = f(void _);</td>
+<td>future = f(!_);</td>
 <td>calling streamlined function f as a future</td>
 </tr>
 <tr>
