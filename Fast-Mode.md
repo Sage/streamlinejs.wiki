@@ -85,7 +85,12 @@ Think of `<<` as meaning _entering_ streamline-fast.
 
 # Syntax Summary
 
-The fast mode does not impact streamline-to-streamline calls, except for futures but it impacts _boundary_ calls: when streamlined functions call normal callback-based functions, and when normal, event or callback-based functions call streamlined functions. The following table gives a summary of the _fast_ syntax:
+The fast mode does not impact streamline-to-streamline calls, except for futures but it impacts _boundary_ calls: 
+
+* when streamlined functions call normal callback-based functions
+* when normal, event or callback-based functions call streamlined functions. 
+
+The following table gives a summary of the _fast_ syntax:
 
 <table class="wikitable">
 <tr>
