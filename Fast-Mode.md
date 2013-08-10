@@ -94,23 +94,23 @@ The following table gives a summary of the _fast_ syntax:
 
 <table class="wikitable">
 <tr>
-<td>`result = f(_);`</td>
+<td>result = f(_);</td>
 <td>streamline calling streamlined function `f`</td>
 </tr>
 <tr>
-<td>`result = f(~_);`</td>
+<td>result = f(~_);</td>
 <td>streamline calling normal callback-based function `f`</td>
 </tr>
 <tr>
-<td>`future = f(void _);`</td>
+<td>future = f(void _);</td>
 <td>calling streamlined function `f` as a future</td>
 </tr>
 <tr>
-<td>`f(_ >> cb);`</td>
+<td>f(_ &gt;&gt; cb);</td>
 <td>calling streamlined function `f` with a regular callback `cb`</td>
 </tr>
 <tr>
-<td>`on('event', _ << function(arg, _) { ... }`</td>
+<td>on('event', _ &lt;&lt; function(arg, _) { ... }</td>
 <td>registering a streamlined function as an event handler</td>
 </tr>
 </table>
