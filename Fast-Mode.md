@@ -5,20 +5,37 @@ The _fast_ mode is designed to optimize function calls between streamlined funct
 ## Calling asynchronous functions
 
 To call a streamlined function from another streamlined functions, just use the usual `_` syntax:
-```
+``` javascript
 var result = f(_);
 ```
 
 To call a normal callback-based function, just use `~_` instead of `_`. For example:
-```
+``` javascript
 var stat = require('fs').stat(filename, ~_);
 ```
 
 ## Wrappers
 
-The mix of `_` and `~_` can be annoying and error prone. You can avoid this by writing wrappers around callback APIs. Streamline comes with several companion wrapper packages:
+The mix of `_` and `~_` can be annoying and error prone. You can avoid this by writing wrappers around callback APIs. Streamline comes with several companion packages:
 
+* [`streamline-fs`](https://github.com/Sage/streamline-fs): a wrapper around node's `fs` module.
 * [`streamline-streams`](https://github.com/Sage/streamline-streams): a wrapper for streams (which also gives you a simpler API)
-* `streamline-fs`: a wrapper around node's `fs` module.
-* `streamline-mongodb`: wrapper classes for the `mongodb` package.
+* [`streamline-mongodb`](https://github.com/Sage/streamline-mongodb): wrapper classes for the `mongodb` package.
 
+The previous `stat` example can be rewritten as:
+
+``` javascript
+var stat = require('streamline-fs').stat(filename, _);
+```
+
+## Futures
+
+The fast mode also requires a syntax element to distinguish calls that create futures from other calls. Instead of omitting the `_` parameter or passing `null` you have to pass `void _` (think of it as _undefined underscore_). For example:
+
+``` javascript
+var statFuture = require('streamline-fs').stat(filename, void _);
+// ...
+var stat = statFuture(_);
+```
+
+## 
