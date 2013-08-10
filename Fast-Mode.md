@@ -129,6 +129,6 @@ require('streamline').register({
 ```
 ## Miscellaneous
 
-The fast mode produces faster code in _fibers_ and _generators_ but it does not have any impact in _callback_ mode. It would be possible to take advantage of the additional directives to generate more efficient code in this case too but this has not yet been implemented.
+The fast mode produces faster code in _fibers_ and _generators_ but it does not have any impact in _callbacks_ mode. It would be possible to take advantage of the additional directives to generate more efficient code in this case too but this has not yet been implemented.
 
 The fast syntax is accepted in non-fast mode. It is just ignored. This is useful if you are upgrading existing code to take advantage of the fast mode. It is likely that you won't get all the directives right the first time. But they won't break your code. So you can turn the `fast` option on to test the fast mode and still keep working code in non-fast mode.
