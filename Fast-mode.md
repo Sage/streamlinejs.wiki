@@ -32,10 +32,10 @@ Note: `streamline-fs` fixes the odd callback signature of `fs.exists`.
 
 ## Futures
 
-The fast mode also requires a syntax element to distinguish calls that create futures from other calls. Instead of omitting the `_` parameter or passing `null` you have to pass `void _` (think of it as _undefined underscore_). For example:
+The fast mode also requires a syntax element to distinguish calls that create futures from other calls. Instead of omitting the `_` parameter or passing `null` you have to pass `!_` (think of it as _not wait_). For example:
 
 ``` javascript
-var statFuture = require('streamline-fs').stat(filename, void _);
+var statFuture = require('streamline-fs').stat(filename, !_);
 // ...
 var stat = statFuture(_);
 ```
