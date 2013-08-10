@@ -89,8 +89,8 @@ Think of `<<` as meaning _entering_ streamline-fast.
 
 The fast mode does not impact streamline-to-streamline calls, except for futures but it impacts _boundary_ calls: 
 
-* when streamlined functions call normal callback-based functions
-* when normal, event or callback-based functions call streamlined functions. 
+* streamlined functions calling callback-based functions
+* event or callback-based code calling streamlined functions. 
 
 The following table gives a summary of the _fast_ syntax:
 
@@ -101,7 +101,7 @@ The following table gives a summary of the _fast_ syntax:
 </tr>
 <tr>
 <td>result = f(~_);</td>
-<td>streamline calling normal callback-based function f</td>
+<td>streamline calling callback-based function f</td>
 </tr>
 <tr>
 <td>future = f(void _);</td>
