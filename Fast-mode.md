@@ -1,6 +1,6 @@
 The _fast_ mode allows streamline to generate leaner and faster code but it requires a few more keystrokes and a bit of extra care when writing the code.
 
-The _fast_ mode is designed to optimize function calls between streamlined functions: one streamlined function calling another streamlined function. So you need to tell the compiler if you are calling a streamlined function or a normal callback-based function so that it can optimize the streamline-to-streamline case. This is achieved with a small variation on the original syntax.
+The _fast_ mode is designed to optimize function calls between streamlined functions: one streamlined function calling another streamlined function. To enable this you need to tell the compiler if you are calling a streamlined function or a normal callback-based function so that it can optimize the streamline-to-streamline case. This is achieved with small variations on the original syntax.
 
 ## Calling asynchronous functions
 
