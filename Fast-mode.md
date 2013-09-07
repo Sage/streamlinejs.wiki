@@ -14,6 +14,13 @@ To call a normal callback-based function, just replace `_` by `~_`. For example:
 var stat = require('fs').stat(filename, ~_);
 ```
 
+You can also convert a callback-based function into a function that you can then call with `_`. You can do this with `_(fn, idx)` where `fn` is the callback-based function and `idx` is the index of the callback in its parameter list:
+``` javascript
+var mystat = _(require('fs').stat, 1);
+var stat = mystat(filename, _); // no ~ here!
+```
+Note that this syntax does not work too well with functions that have optional parameters before the `_`. The `idx` value _must_ match the `_` that you will be passing in your calls.
+
 ## Wrappers
 
 The mix of `_` and `~_` can be annoying and error prone. You can avoid this by writing wrappers around callback APIs. Streamline comes with several companion packages:
@@ -106,6 +113,10 @@ The following table gives a summary of the _fast_ syntax:
 <tr>
 <td>future = f(!_);</td>
 <td>calling streamlined function f as a future</td>
+</tr>
+<tr>
+<td>_(f, idx)</td>
+<td>converts a callback-based function f to a streamlined function</td>
 </tr>
 <tr>
 <td>f(_ &gt;&gt; cb);</td>
