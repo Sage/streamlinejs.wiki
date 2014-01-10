@@ -2,35 +2,9 @@ Streamline allows you to take advantage of all features of the Javascript langua
 
 ## Unsupported Javascript constructs
 
-Labeled `break` and `continue` statements are not supported in callback mode yet. For example:
+Early versions of streamline did not support two JavaScript constructs in callback mode: labelled break/continue and switch/case statements that lack break between cases.
 
-```javascript
-outer: // unsupported :-(
-for (var i = 0; i < 5; i++) {
-  for (var j = 0; j < 5; j++) {
-    if (cond) break outer; // unsupported :-(
-    // ...
-  }
-}
-```
-
-`switch/case` statements that flow into each other are not supported either, except if there is no code between them. For example:
-
-```javascript
-switch (exp) {
-case 1: // supported :-)
-case 2:
-  f1();
-  break;
-case 3:
-  f2(); // unsupported :-(
-case 4:
-  f3();
-  break;
-}
-```
-
-Note: these limitations can be overcome. It just requires more work and testing. I may add support for labeled statements at some point but I don't intend to fix the `switch/case` limitation at this point as it encourages questionable programming style. Also, the _fibers_ version does not have these limitations.
+These limitations have been lifted in version 0.10.0. The current version supports **all** JavaScript constructs in all modes (callbacks, fibers, generators)
 
 ## Evaluation order
 
@@ -51,7 +25,7 @@ y = g(1) ? h(_, 2) : k(_, 3)
 
 In these statements, `g(1)` will be evaluated first and `h(_, 2)` will _not_ be evaluated if `g(1)` is false.
 
-Note: the transformation engine could be modified to preserve evaluation order in all cases but then the generated code would grow significantly and would be harder to read and debug. I find it preferable to generate lean code and require the programmer to stick to sane programming practices. Also, the _fibers_ mode is different: it generates simpler code that always preserves evaluation order.
+Note: the transformation engine could be modified to preserve evaluation order in all cases but then the generated code would grow significantly and would be harder to read and debug. I find it preferable to generate lean code and require the programmer to stick to sane programming practices. Also, the _fibers_ and _generators_ modes is different: they generate simpler code that always preserves evaluation order.
 
 ## The _arguments_ variable
 
@@ -64,15 +38,3 @@ somefunc.apply(this, arguments)
 ```
 
 So, it will correctly transform this call. On the other hand, streamline may become very confused if you start to modify the `arguments` variable. For example, you might `splice` it, which could change the index of the `_` parameter, or you could extract the `_` callback and call it directly. NEVER DO THIS!
-
-To limit the risks of someone taking chances with `arguments`,  streamline disallows access to this special variable by default (except for the `apply` call described above). But you can still access `arguments` if you really need to and if you know what you are doing: you just have to set a special _ninja_ option at the top of your file:
-
-``` javascript
-if (!require('streamline/module')(module, { "ninja": true })) return;
-```
-
-or (old style compile):
-
-```javascript
-// streamline.options = { "ninja": true }
-```
