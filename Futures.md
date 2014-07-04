@@ -28,7 +28,7 @@ var flows = require("streamline/lib/util/flows");
 function lineCounts(paths, _) {
   // start all the operations in parallel
   var futures = paths.map(function(path) {
-    return countLines(path1, !_);
+    return countLines(path, !_);
   });
   // collect the results into an array
   return flows.collect(_, futures);
