@@ -18,7 +18,7 @@ In this example, `countLines` is called synchronously, with `!_`. These calls st
 
 **Note**: syntax has changed. In 0.8 and before you could just omit the `_` parameter or pass `null`. This syntax was cute but it led to difficult debugging when the `_` was left out by mistake. The new syntax makes it possible to verify (at runtime) that the function is called with either `_` or `!_`.
 
-Streamline does not really provide any special API to manipulate _futures_ (and it does not provide any _promise_ abstraction either). The _future_ which is returned is a simple function that takes a single callback parameter. You can evaluate the future from streamline source by calling it with `_` but you can also pass the future to a non-streamline module which will evaluate it by calling it with a standard node callback (`function(err, result) { ... }`).
+Streamline does not really provide any special API to manipulate _futures_. The _future_ which is returned is a simple function that takes a single callback parameter. You can evaluate the future from streamline source by calling it with `_` but you can also pass the future to a non-streamline module which will evaluate it by calling it with a standard node callback (`function(err, result) { ... }`).
 
 You can use futures to parallelize operations on an array. For example, the following function will compute the number of lines for an array of file names:
 
