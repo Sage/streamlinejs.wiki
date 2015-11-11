@@ -35,7 +35,7 @@ function lineCounts(paths, _) {
 }
 ```
 
-Of course, this `lineCounts` function is another streamline function. So you can call it without any callback; it will return a `future` which resolves into an array of line counts. You can call it either as:
+Of course, this `lineCounts` function is another streamline function. So you can call it with `!_`; it will return a `future` which resolves into an array of line counts. You can call it either as:
 
 ```javascript
 // classical way: pseudo-synchronous
