@@ -97,3 +97,43 @@ myfs.countLines(__filename, (count, err) => {
   console.log(`${__filename}: ${count} lines`);
 });
 ```
+
+## Futures
+
+Streamline's futures (aka. thunks) will probably become less and less attractive, as promises are gaining more and more traction. But you can still use them. You just cannot use the `!_` syntax directly in typescript code. Instead, you have to use a simple API. 
+
+To create a future:
+
+```js
+var fut = _.future(_ => archiveOrders(date, _);
+```
+
+Then you can await its result as usual:
+
+```
+var result = fut(_);
+```
+
+## Global context
+
+The global context is also exposed via the `_` token:
+
+```js
+// setting state into the context
+_.context.myState = ...;
+
+// retrieving it elsewhere
+var myState = _.context.myState;
+```
+
+## Flows API
+
+The flows API is also exposed by the `_` token. For example:
+
+```js
+const funnel = _.funnel(1);
+
+function computeExclusive(_, x) {
+  return funnel(_, _ => compute(_, x);
+}
+```
