@@ -133,9 +133,9 @@ var myState = _.context.myState;
 The flows API is also exposed by the `_` token. For example:
 
 ```js
-const funnel = _.funnel(1);
+const fun = _.funnel(1);
 
 function computeExclusive(_, x) {
-  return funnel(_, _ => compute(_, x);
+  return fun(_, _ => compute(_, x);
 }
 ```
