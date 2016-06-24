@@ -41,7 +41,10 @@ function archiveOrders(date: Date, _: _) {
 
 You can consume any Promise API with `promise.then(_, _)`, as before. Of course, the returned value will be properly typed. For example, you can use the mongodb API as follows:
 ```js
-var myOrders = db.collection('Orders').find({ date: { $gt: d } }).toArray().then(_, _);
+var myOrders = db.collection('Orders')
+  .find({ date: { $gt: d } })
+  .toArray()
+  .then(_, _);
 ```
 
 In the other direction, you can obtain a promise from any streamline function with `_.promise`:
