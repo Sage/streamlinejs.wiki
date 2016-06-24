@@ -35,7 +35,7 @@ function archiveOrders(date: Date, _: _) {
 }
 ```
 
-`_` is also the entry door to a small library of runtime support functions. This library covers the API that was previously exposed in the `flows` and `globals` runtime module, and it also includes a few helpers for interop with callback and promise APIs. See details below.
+`_` is also the entry door to a small library of runtime support functions. This library covers the API that was previously exposed in the `flows` and `globals` runtime module, and it includes a few helpers for interop with callback and promise APIs. See details below.
 
 ## Interop with Promise APIs
 
