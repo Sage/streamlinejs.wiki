@@ -74,7 +74,7 @@ export function countLines(filename: string, _: _) {
 
 You can also expose your streamline functions as callback-based functions. Usually these functions will be consumed by regular `.js` modules. So you don't need to anything special as streamline functions are actually transpiled to regular node.js callback APIs. For example, the above `countLines` function can be consumed as:
 ```js
-// assuming countLines was defined in myfs.ts
+// assuming countLines was defined in myfs.ts, I can consume it in JavaScript as:
 var myfs = require('./myfs');
 
 myfs.countLines(__filename, (count, err) => {
