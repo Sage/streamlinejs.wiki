@@ -64,7 +64,7 @@ Some libraries don't expose a Promise API, only a callback API; the main one bei
 
 The first one is to use _ambient type definitions_. You do not need to write any special wrapper, just add an ambient type definitions file to your `typings` directory and you can start using the API as usual. 
 
-For example, you can get ambient type definitions for the whole node.js API by installing [streamline-node](https://www.npmjs.com/package/streamline-node), and they you can use node.js APIs as usual:
+For example, you can get ambient type definitions for the whole node.js API by installing [streamline-node](https://www.npmjs.com/package/streamline-node), and then you can use node.js APIs as usual:
 
 ```js
 import * as fs from 'fs';
