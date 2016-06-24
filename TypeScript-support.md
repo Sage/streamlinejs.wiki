@@ -14,14 +14,10 @@ Streamline does not introduce a different file extension because vscode only sup
 
 A first option is to compile files with `_node`, as usual. There is no special command line option, just the `package.json` auto-detection described just above.
 
-A second option is to use node.js require hooks, with `.ts` in the extensions list. This is achieved, as usual, with a call to the `register` API. For example:
+A second option is to use a loader and node.js require hooks. Files will be compiled on the fly, when required. This is achieved, as usual, with a call to the `register` API:
+
 ```js
-require("streamline").register({
-	cache: true,
-	runtime: "fibers",
-	sourceMaps: true,
-	extensions: ["._js", ".ts"],
-});
+require("streamline").register({});
 ```
 
 ## Special APIs and types
