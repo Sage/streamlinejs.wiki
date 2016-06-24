@@ -12,7 +12,7 @@ Streamline does not introduce a different file extension because vscode only sup
 
 ## Compiling files
 
-A first option is to compile files with `_node`, as usual. There is no special command line option, just the `package.json` auto-detection described just above.
+A first option is to compile files with `_node`, as usual. There is no special command line option, just the `package.json` auto-detection described above.
 
 A second option is to use a loader and node.js require hooks. Files will be compiled on the fly, when required. This is achieved, as usual, with a call to the `register` API:
 
