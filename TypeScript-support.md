@@ -83,7 +83,7 @@ If you really want to do without ambient definitions, you can cast to `any` and 
 import * as fs from 'fs';
 
 export function countLines(filename: string, _: _) {
-  // heavier, but works
+  // heavier and a bit brittle, but works
   const text: string = fs.readFile(filename, 'utf8', _ as any) as any;
   return text.split('\n').length;
 }
