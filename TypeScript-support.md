@@ -62,7 +62,7 @@ Promises are becoming the de-facto standard to interoperate with 3rd-party code,
 
 Some libraries don't expose a Promise API, only a callback API; the main one being node.js itself. You have several options to use them with streamline:
 
-The first one is to use _ambient type definitions_. You do not need to write any special wrapper, just add a ambient type definitions file to your `typings` directory and you can start using the API as usual. 
+The first one is to use _ambient type definitions_. You do not need to write any special wrapper, just add an ambient type definitions file to your `typings` directory and you can start using the API as usual. 
 
 For example, you can get ambient type definitions for the whole node.js API by installing [streamline-node](https://www.npmjs.com/package/streamline-node), and they you can use node.js APIs as usual:
 
