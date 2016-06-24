@@ -55,7 +55,7 @@ var promise = _.promise(_ => archiveOrders(date, _);
 promise.then(orders => { ... }, error => { ... });
 ```
 
-This feature will become the de-facto standard to interoperate with 3rd-party code, as promises are now part of the language, and are spreading in the eco-system.
+This feature will become the de-facto standard to interoperate with 3rd-party code, as promises are now part of the language, and are spreading in the ecosystem.
 
 ## Interop with node.js callbacks
 
