@@ -1,4 +1,4 @@
-TypeScript support has been added in 2.0.9. It allows you to take advantage of TypeScript's type annotations and related tooling (vscode is awesome 👍) with streamline code.
+TypeScript support has been added in 2.0.10. It allows you to take advantage of TypeScript's type annotations and related tooling (vscode is awesome 👍) with streamline code.
 
 ## Enabling streamline in a TypeScript project
 
