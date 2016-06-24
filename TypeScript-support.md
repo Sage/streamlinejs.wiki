@@ -8,7 +8,7 @@ To enable `streamline` in a TypeScript project, just run:
 npm install --save streamline-runtime
 ````
 
-Streamline does not introduce a different file extension because vscode only supports type annotations in `.ts` files. Instead, it uses the presence of a `streamline-runtime` dependency in the project's `package.json` file to decide if the `.ts` files should go through the `streamline.js` transpilation or not. 
+Streamline does not introduce a different file extension because vscode only supports type annotations in `.ts` files. Instead, it uses the presence of a `streamline-runtime` dependency in the project's `package.json` to decide if the `.ts` files should go through `streamline.js` transpilation or not. 
 
 ## Compiling files
 
@@ -39,7 +39,8 @@ function archiveOrders(date: Date, _: _) {
 
 ## Interop with Promise APIs
 
-You can consume any Promise API with `promise.then(_, _)`, as before. Of course, the returned value will be properly typed. For example, you can use the mongodb API as follows:
+You can consume any Promise API with `promise.then(_, _)`, as before. Of course, the returned value will be properly typed. For example, you can call the mongodb API as follows:
+
 ```js
 var myOrders = db.collection('Orders')
   .find({ date: { $gt: d } })
@@ -55,7 +56,7 @@ var promise = _.promise(_ => archiveOrders(date, _);
 promise.then(orders => { ... }, error => { ... });
 ```
 
-This feature will become the de-facto standard to interoperate with 3rd-party code, as promises are now part of the language, and are spreading in the ecosystem.
+Promises are becoming the de-facto standard to interoperate with 3rd-party code, as they are now part of the language, and spreading into the ecosystem.
 
 ## Interop with node.js callbacks
 
