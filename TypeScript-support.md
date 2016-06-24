@@ -50,7 +50,7 @@ var myOrders = db.collection('Orders')
 
 In the other direction, you can obtain a promise from any streamline function with `_.promise`:
 ```js
-var promise = _.promise(_ => archiveOrders(date, _);
+var promise = _.promise(_ => archiveOrders(date, _));
 
 // later:
 promise.then(orders => { ... }, error => { ... });
@@ -102,17 +102,17 @@ myfs.countLines(__filename, (count, err) => {
 
 ## Futures
 
-Streamline's futures (aka. thunks) will probably become less and less attractive, as promises are gaining more and more traction. But you can still use them. You just cannot use the `!_` syntax directly in typescript code. Instead, you have to use a simple API. 
+Streamline's futures (aka. thunks) will probably become less and less attractive, as promises are gaining more and more traction. But you can still use them. The `!_` syntax work but does not typecheck. Instead, you should use the `_.future` API. 
 
 To create a future:
 
 ```js
-var fut = _.future(_ => archiveOrders(date, _);
+var fut = _.future(_ => archiveOrders(date, _));
 ```
 
 Then you can await its result as usual:
 
-```
+```js
 var result = fut(_);
 ```
 
