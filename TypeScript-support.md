@@ -22,7 +22,7 @@ require("streamline").register({});
 
 ## Special APIs and types
 
-Streamline needs a special type for the magic `_` callback marker. No surprise, the type is also `_`. You import it with:
+Streamline needs a special type for the magic `_` callback marker. Naturally, this special type is also called `_`. You import it with:
 
 ```js
 import { _ } from 'streamline-runtime';
