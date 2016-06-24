@@ -102,7 +102,7 @@ myfs.countLines(__filename, (count, err) => {
 
 ## Futures
 
-Streamline's futures (aka. thunks) will probably become less and less attractive, as promises are gaining more and more traction. But you can still use them. The `!_` syntax work but does not typecheck. Instead, you should use the `_.future` API. 
+Streamline's futures (aka. thunks) will probably become less and less attractive, as promises are gaining more and more traction. But you can still use them. The `!_` syntax works but does not typecheck. Instead, you should use the `_.future` API. 
 
 To create a future:
 
