@@ -72,6 +72,21 @@ export function countLines(filename: string, _: _) {
 }
 ```
 
+If you do not have ambient definitions for your APIs you should create one. There is no risk as you won't need to change anything in your implementation.
+
+If you really want to do without ambient definitions, you can cast to `any` and call the function directly:
+
+```js
+// assumes you did not install streamline-node.d.ts (why wouldn't you?)
+import * as fs from 'fs';
+
+export function countLines(filename: string, _: _) {
+  // heavier, but works
+  const text: string = fs.readFile(filename, 'utf8', _ as any) as any;
+  return text.split('\n').length;
+}
+```
+
 You can also expose your streamline functions as callback-based functions. Usually these functions will be consumed by regular `.js` modules. So you don't need to anything special as streamline functions are actually transpiled to regular node.js callback APIs. For example, the above `countLines` function can be consumed as:
 ```js
 // assuming countLines was defined in myfs.ts, I can consume it in JavaScript as:
