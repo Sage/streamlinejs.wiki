@@ -6,9 +6,18 @@ To enable `streamline` in a TypeScript project, just run:
 
 ```sh
 npm install --save streamline-runtime
+npm install --save-dev streamline-typings
 ````
 
+The [streamline-runtime](https://github.com/Sage/streamline-runtime) library is needed at runtime. The [streamline-typings](https://github.com/Sage/streamline) package contains ambient type definitions for the tsc compiler. You should only install it in development mode.
+
 Streamline does not introduce a different file extension because vscode only supports type annotations in `.ts` files. Instead, it uses the presence of a `streamline-runtime` dependency in the project's `package.json` to decide if the `.ts` files should go through `streamline.js` transpilation or not. 
+
+At least one of your project source files must contains the following directive, to activate the `streamline-typings` definitions.
+
+```typescript
+/// <reference path="../node_modules/streamline-typings/streamline-runtime.d.ts" />
+```
 
 ## Compiling files
 
